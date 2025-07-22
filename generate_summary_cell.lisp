@@ -7,7 +7,7 @@
 ;;   in a given library. It populates this cell with instances of other specified
 ;;   cells from the same library, arranged in a compact matrix format.
 ;;
-;; Author: Gemini
+;; Author: ftw
 ;;
 ;; Cadence Version: 6.1.6
 ;;
@@ -35,7 +35,7 @@
     (setq qualifying_cells nil)
     (when all_cell_names
       (foreach cell_name all_cell_names
-        (when (member (strcat cell_name "c") all_cell_names)
+        (when (dbGetObj lib_name  cell_name "layout")
           (setq qualifying_cells (cons cell_name qualifying_cells))))
       (reverse qualifying_cells))))
 
